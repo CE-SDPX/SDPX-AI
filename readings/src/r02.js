@@ -155,21 +155,38 @@ const numRow = (s, i, text, x, y, w, h, fs = 14, fill = K.paper) => { box(s, pre
   T(s, "เริ่มงานที่ต้องรอคนอื่นให้เร็วที่สุด แม้ยังไม่ถึงคิวตามแผน", { x: 6.6, y: 3.2, w: 2.7, h: 1.5, fontSize: 13, color: K.ink2 }); }
 
 // 18 Security risk
-{ const s = lightSlide(pres, S4, "Security risk: ดูที่ impact", "ผลกระทบด้าน security ไม่ได้จบที่โครงการของเรา ข้อมูลผู้ใช้ที่รั่วแล้วเรียกคืนไม่ได้ และไทยมี PDPA กำกับ ใช้ OWASP Top 10 เป็น checklist ตั้งต้น ช่องโหว่ด้าน security มักได้ likelihood ต่ำแต่ impact สูงสุด จึงต้องดูที่ impact");
+{ const s = lightSlide(pres, S4, "Security risk: ดูที่ impact", "ผลกระทบด้าน security ไม่ได้จบที่โครงการของเรา ข้อมูลผู้ใช้ที่รั่วแล้วเรียกคืนไม่ได้ และไทยมี PDPA กำกับ ใช้ OWASP Top 10 ฉบับล่าสุด คือ OWASP Top 10:2025 เป็น checklist ตั้งต้น ฉบับนี้มีหมวด A03 Software Supply Chain Failures และ A10 Mishandling of Exceptional Conditions ช่องโหว่ด้าน security มักได้ likelihood ต่ำแต่ impact สูงสุด จึงต้องดูที่ impact");
   box(s, pres, 0.5, 1.3, 4.4, 1.5, K.paper); T(s, [{ text: "ผลกระทบไม่จบที่โครงการเรา", options: { bold: true, fontSize: 14, breakLine: true } }, { text: "ข้อมูลผู้ใช้ที่รั่วไปแล้วเรียกคืนไม่ได้ และในไทยมี PDPA กำกับด้วย", options: { fontSize: 13, color: K.ink2 } }], { x: 0.7, y: 1.3, w: 4.0, h: 1.5, valign: "middle" });
-  box(s, pres, 5.1, 1.3, 4.4, 1.5, K.paper); T(s, [{ text: "OWASP Top 10", options: { bold: true, fontSize: 14, breakLine: true } }, { text: "ใช้เป็น checklist ตั้งต้นสำหรับความเสี่ยงด้านนี้", options: { fontSize: 13, color: K.ink2 } }], { x: 5.3, y: 1.3, w: 4.0, h: 1.5, valign: "middle" });
+  box(s, pres, 5.1, 1.3, 4.4, 1.5, K.paper); T(s, [{ text: "OWASP Top 10:2025", options: { bold: true, fontSize: 14, breakLine: true } }, { text: "ใช้ฉบับล่าสุดเป็น checklist ตั้งต้น ฉบับนี้มีหมวด A03 Software Supply Chain Failures และ A10 Mishandling of Exceptional Conditions", options: { fontSize: 13, color: K.ink2 } }], { x: 5.3, y: 1.3, w: 4.0, h: 1.5, valign: "middle" });
   box(s, pres, 0.5, 3.0, 9, 1.95, K.tealT);
   T(s, "ช่องโหว่ด้าน security มักได้คะแนนแบบนี้", { x: 0.75, y: 3.1, w: 8.5, h: 0.3, fontSize: 12, bold: true, color: K.teal });
   [["Likelihood", "ต่ำ", 1.3, K.green], ["Impact", "สูงสุด", 6.0, K.red]].forEach((v, i) => { const y = 3.5 + i * 0.6; T(s, v[0], { x: 0.75, y, w: 1.5, h: 0.45, fontSize: 13, bold: true, valign: "middle" });
     box(s, pres, 2.3, y, 6.0, 0.45, K.white); box(s, pres, 2.3, y, v[2], 0.45, v[3]); T(s, v[1], { x: 8.4, y, w: 1.0, h: 0.45, fontSize: 13, bold: true, valign: "middle", color: v[3] }); });
   T(s, "จึงต้องดูที่ impact ไม่ใช่คะแนนรวม", { x: 0.75, y: 4.7, w: 8.5, h: 0.2, fontSize: 11, color: K.ink2 });
-  ref(s, "OWASP Top 10; สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล — PDPA"); }
+  ref(s, "OWASP Top 10:2025; สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล — PDPA"); }
+
+// 18b SBOM + SLSA
+{ const s = lightSlide(pres, S4, "Supply chain: SBOM และ SLSA", "เรื่อง supply chain มีเครื่องมือรองรับสองอย่างที่ควรรู้จัก อย่างแรกคือ SBOM หรือ Software Bill of Materials ที่ CISA เรียกว่ารายการส่วนประกอบของซอฟต์แวร์ เหมือนรายการวัตถุดิบ มีสองรูปแบบหลักคือ SPDX (ISO/IEC 5962:2021) และ CycloneDX (ECMA-424) อย่างที่สองคือ SLSA ซึ่งเป็นกรอบมาตรฐานและการควบคุมเพื่อป้องกันการแก้ไขแอบแฝงและรักษาความสมบูรณ์ของ package เมื่อ AI แนะนำ dependency ที่ไม่มีใครตรวจ รายการ SBOM ทำให้ตอบได้ว่าเราใช้อะไรอยู่ เมื่อมีช่องโหว่ใหม่ประกาศออกมา");
+  box(s, pres, 0.5, 1.3, 4.4, 2.75, K.paper);
+  T(s, [{ text: "SBOM", options: { bold: true, fontSize: 16, color: K.teal, breakLine: true } }, { text: "Software Bill of Materials", options: { fontSize: 12, color: K.ink2, breakLine: true, paraSpaceAfter: 6 } }, { text: "รายการส่วนประกอบของซอฟต์แวร์ (CISA) เหมือนรายการวัตถุดิบ", options: { fontSize: 13 } }], { x: 0.7, y: 1.4, w: 4.0, h: 1.5 });
+  box(s, pres, 0.7, 3.0, 4.0, 0.4, K.tealT); T(s, "SPDX (ISO/IEC 5962:2021)", { x: 0.7, y: 3.0, w: 4.0, h: 0.4, fontSize: 12, bold: true, color: K.teal, align: "center", valign: "middle" });
+  box(s, pres, 0.7, 3.5, 4.0, 0.4, K.tealT); T(s, "CycloneDX (ECMA-424)", { x: 0.7, y: 3.5, w: 4.0, h: 0.4, fontSize: 12, bold: true, color: K.teal, align: "center", valign: "middle" });
+  box(s, pres, 5.1, 1.3, 4.4, 2.75, K.paper);
+  T(s, [{ text: "SLSA", options: { bold: true, fontSize: 16, color: K.teal, breakLine: true, paraSpaceAfter: 6 } }, { text: "กรอบมาตรฐานและการควบคุม เพื่อป้องกันการแก้ไขแอบแฝง และรักษาความสมบูรณ์ของ package", options: { fontSize: 13 } }], { x: 5.3, y: 1.4, w: 4.0, h: 2.5 });
+  box(s, pres, 0.5, 4.2, 9, 0.75, K.ink); T(s, "เมื่อ AI แนะนำ dependency ที่ไม่มีใครตรวจ SBOM ทำให้ตอบได้ว่าเราใช้อะไรอยู่ เมื่อมีช่องโหว่ใหม่ประกาศออกมา", { x: 0.7, y: 4.2, w: 8.6, h: 0.75, fontSize: 14, bold: true, color: K.white, valign: "middle" });
+  ref(s, "CISA — Software Bill of Materials (SBOM); SLSA — Supply-chain Levels for Software Artifacts"); }
 
 // 19-20 AI risk tables
 const AI = [["Hallucination", "AI สร้าง API ฟังก์ชัน หรือแหล่งอ้างอิงที่ไม่มีอยู่จริง อย่างมั่นใจ", "ทุกอย่างต้องรันได้จริง และทุกลิงก์ต้องเปิดได้จริงก่อน commit"], ["Automation bias", "คนเชื่อคำตอบที่จัดหน้าสวยมากกว่าที่ควร", "กติกา “อธิบายไม่ได้ ห้าม commit”"], ["Excessive agency", "ให้ agent รันคำสั่งเองได้มากเกินความจำเป็น", "จำกัดสิทธิ์ และต้องมีคนอนุมัติก่อนแตะ production"], ["Prompt injection", "ข้อความในไฟล์หรือเว็บที่ agent อ่านแฝงคำสั่งไว้", "ถือว่าทุกอย่างที่ agent อ่านเป็นข้อมูล ไม่ใช่คำสั่ง"],
   ["ข้อมูลรั่วผ่าน prompt", "วาง secret ข้อมูลลูกค้า หรือ code ภายในลงในเครื่องมือภายนอก", "กติกาข้อ 3 ของวิชา ห้ามส่ง secret เข้า AI tool"], ["License / IP", "code ที่ AI สร้างอาจคล้ายของที่มีลิขสิทธิ์", "ตรวจ license ของ dependency และไม่ลอกก้อนใหญ่โดยไม่เข้าใจ"], ["Skill atrophy", "ทีมอธิบาย code ของตัวเองไม่ได้", "oral defense ทุกสัปดาห์"], ["Vendor / model drift", "โมเดลเปลี่ยนเวอร์ชัน ผลลัพธ์เปลี่ยนตาม", "อย่าให้ระบบพึ่ง output ที่ไม่ deterministic โดยไม่มี test คุม"]];
 [[0, "ความเสี่ยงใหม่จาก AI agent (1/2)", "การใส่ AI agent เข้ามาใน loop เพิ่มความเสี่ยงที่ตำรา PM แบบเดิมไม่ได้พูดถึง ตารางนี้มี 4 ข้อแรก ได้แก่ hallucination, automation bias, excessive agency และ prompt injection ให้ดูทั้งสาเหตุและมาตรการที่ใช้ได้จริง"], [4, "ความเสี่ยงใหม่จาก AI agent (2/2)", "อีก 4 ข้อคือข้อมูลรั่วผ่าน prompt, license และ IP, skill atrophy และ vendor หรือ model drift ให้เชื่อมกับกติกาของวิชา เช่น ห้ามส่ง secret เข้า AI tool และ oral defense ทุกสัปดาห์"]].forEach(([k, t, n]) => { const s = lightSlide(pres, S5, t, n);
   rowsTable(s, pres, AI.slice(k, k + 4), 0.5, 1.25, [1.9, 3.2, 3.9], 0.78, { head: ["ความเสี่ยง", "เกิดขึ้นอย่างไร", "มาตรการที่ใช้ได้จริง"], fs: 12, fills: [K.paper, K.white, K.paper, K.white].map((f, i) => i % 2 ? K.tealT : K.paper) }); });
+
+// 20b Agentic
+{ const s = lightSlide(pres, S5, "Agent ที่ตัดสินใจเองมีรายการความเสี่ยงของตัวเอง", "สำหรับ agent ที่เรียก tool และตัดสินใจต่อเองได้ OWASP ออก OWASP Top 10 for Agentic Applications เมื่อ 9 ธันวาคม 2025 แยกความเสี่ยงเฉพาะของ agent ตัวอย่างที่ระบุไว้มี 4 ข้อ คือ Agent Goal Hijack, Tool Misuse, Identity and Privilege Abuse และ Agentic Supply Chain Vulnerabilities ให้ใช้ควบคู่กับตารางก่อนหน้า");
+  box(s, pres, 0.5, 1.3, 9, 0.7, K.tealT); T(s, "OWASP Top 10 for Agentic Applications (9 ธ.ค. 2025) แยกความเสี่ยงเฉพาะของ agent ที่เรียก tool และตัดสินใจต่อเองได้", { x: 0.7, y: 1.3, w: 8.6, h: 0.7, fontSize: 14, bold: true, color: K.teal, valign: "middle" });
+  ["Agent Goal Hijack", "Tool Misuse", "Identity & Privilege Abuse", "Agentic Supply Chain Vulnerabilities"].forEach((t, i) => numRow(s, i + 1, t, 0.5, 2.2 + i * 0.7, 9, 0.6, 16));
+  ref(s, "OWASP Top 10 for Agentic Applications (9 ธ.ค. 2025)"); }
 
 // 21 NIST
 { const s = lightSlide(pres, S5, "NIST AI RMF แบ่งหน้าที่เป็น 4 กลุ่ม", "กรอบอ้างอิงที่องค์กรใช้จริงคือ NIST AI Risk Management Framework แบ่งหน้าที่เป็น 4 กลุ่ม คือ Govern, Map, Measure และ Manage โดย Manage วนกลับไปที่ Govern ได้");
@@ -178,6 +195,18 @@ const AI = [["Hallucination", "AI สร้าง API ฟังก์ชัน �
   T(s, "MANAGE วนกลับไป GOVERN", { x: 2.5, y: 3.8, w: 5, h: 0.35, fontSize: 12, color: K.mute, align: "center" });
   box(s, pres, 0.5, 4.35, 9, 0.6, K.ink); T(s, "กรอบอ้างอิงที่องค์กรใช้จริงสำหรับความเสี่ยงของ AI", { x: 0.7, y: 4.35, w: 8.6, h: 0.6, fontSize: 14, bold: true, color: K.white, valign: "middle" });
   ref(s, "NIST — AI Risk Management Framework (AI RMF 1.0)"); }
+
+// 21b ISO 42001 + EU AI Act
+{ const s = lightSlide(pres, S5, "ISO/IEC 42001 และ EU AI Act", "AI RMF 1.0 คือฉบับที่อ้างในเอกสารนี้ ต้นปี 2023 ให้ตรวจหน้าของ NIST เพราะยังไม่มีฉบับ 1.1 ที่ยืนยันได้ ISO/IEC 42001 เป็นมาตรฐานระบบบริหารจัดการด้าน AI ส่วน EU AI Act ตามหน้าของคณะกรรมาธิการยุโรปที่อัปเดต 27 พฤศจิกายน 2026 มีผลบังคับใช้ 1 สิงหาคม 2024 ข้อห้ามและ AI literacy 2 กุมภาพันธ์ 2025 general-purpose AI 2 สิงหาคม 2025 ส่วน high-risk ถูกเลื่อนตาม Omnibus เป็น 2 ธันวาคม 2027 สำหรับ Annex III และ 2 สิงหาคม 2028 สำหรับ Annex I กำหนดการเปลี่ยนได้ ให้ตรวจที่หน้าทางการ โครงการของวิชานี้ไม่ได้อยู่ภายใต้กฎหมายนี้โดยตรง แต่ถ้าส่งมอบให้ผู้ใช้ในสหภาพยุโรปต้องประเมินแยกต่างหาก");
+  box(s, pres, 0.5, 1.25, 4.4, 1.0, K.paper); T(s, [{ text: "NIST AI RMF 1.0 (ต้นปี 2023)", options: { bold: true, fontSize: 13, breakLine: true } }, { text: "ตรวจหน้า NIST เพื่อดูฉบับปรับปรุง ยังไม่มีฉบับ 1.1 ที่ยืนยันได้", options: { fontSize: 12, color: K.ink2 } }], { x: 0.7, y: 1.25, w: 4.0, h: 1.0, valign: "middle" });
+  box(s, pres, 5.1, 1.25, 4.4, 1.0, K.paper); T(s, [{ text: "ISO/IEC 42001", options: { bold: true, fontSize: 13, breakLine: true } }, { text: "มาตรฐานระบบบริหารจัดการด้าน AI ใช้แสดงหลักฐานต่อลูกค้าหรือผู้ตรวจ", options: { fontSize: 12, color: K.ink2 } }], { x: 5.3, y: 1.25, w: 4.0, h: 1.0, valign: "middle" });
+  T(s, "EU AI Act ตามหน้าคณะกรรมาธิการยุโรป (อัปเดต 27 พ.ย. 2026)", { x: 0.5, y: 2.4, w: 9, h: 0.3, fontSize: 12, bold: true, color: K.teal });
+  s.addShape(pres.ShapeType.line, { x: 0.5, y: 2.95, w: 9, h: 0, line: { color: K.mute, width: 1.5 } });
+  [["1 ส.ค. 2024", "มีผลบังคับใช้", K.tealT], ["2 ก.พ. 2025", "ข้อห้ามและ AI literacy", K.tealT], ["2 ส.ค. 2025", "general-purpose AI", K.tealT], ["2 ธ.ค. 2027", "high-risk Annex III (เลื่อนตาม Omnibus)", K.amberT], ["2 ส.ค. 2028", "high-risk Annex I ระบบที่ฝังในผลิตภัณฑ์", K.amberT]].forEach((v, i) => { const x = 0.5 + i * 1.82;
+    s.addShape(pres.ShapeType.ellipse, { x: x + 0.78, y: 2.84, w: 0.22, h: 0.22, fill: { color: i > 2 ? K.amber : K.teal }, line: { color: K.white, width: 1 } });
+    box(s, pres, x, 3.15, 1.72, 1.05, v[2]); T(s, [{ text: v[0], options: { bold: true, fontSize: 13, breakLine: true } }, { text: v[1], options: { fontSize: 12, color: K.ink2 } }], { x: x + 0.06, y: 3.15, w: 1.6, h: 1.05, align: "center", valign: "middle" }); });
+  T(s, "กำหนดการเปลี่ยนได้ ให้ตรวจหน้าทางการก่อนใช้งานจริง โครงการของวิชานี้ไม่อยู่ภายใต้กฎหมายนี้โดยตรง แต่ถ้าส่งมอบให้ผู้ใช้ในสหภาพยุโรปต้องประเมินแยกต่างหาก", { x: 0.5, y: 4.3, w: 9, h: 0.7, fontSize: 12, bold: true, color: K.ink });
+  ref(s, "NIST — AI Risk Management Framework (AI RMF 1.0); ISO/IEC 42001; European Commission — AI Act"); }
 
 // 22 กรณีตัวอย่าง สัมภาษณ์
 { const s = lightSlide(pres, S5, "กรณีตัวอย่าง: คำถามในการสัมภาษณ์งาน", "คำถามที่เจอในการสัมภาษณ์งานมากขึ้นเรื่อย ๆ คือคุณให้ AI agent ทำอะไรได้บ้างและอะไรที่ไม่ให้ทำเพราะอะไร คำตอบที่ดีไม่ใช่ใช้ทุกอย่างหรือไม่ใช้เลย แต่คือการอธิบายเส้นแบ่งพร้อมเหตุผล");
@@ -234,7 +263,8 @@ const GL = [["Risk", "เหตุการณ์ที่ยังไม่เ�
 // 30 Ref
 { const s = lightSlide(pres, S9, "Ref", "รายการอ้างอิงทั้งหมดของบทนี้ ใช้เช็กกับต้นฉบับก่อนเชื่อ เพราะเอกสารเขียนโดยมี AI ช่วยและอาจมีส่วนผิดหรือเก่าไปแล้ว");
   const grp = (h, a) => [{ text: h, options: { bold: true, color: K.teal, fontSize: 13, breakLine: true, paraSpaceAfter: 5 } }].concat(a.map((t, i) => ({ text: t, options: { fontSize: 12, breakLine: true, paraSpaceAfter: 7 } })));
-  T(s, grp("มาตรฐานและกรอบ", ["ISO 31000 — Risk management guidelines", "ISO/IEC 27005 — Information security risk management", "NIST — AI Risk Management Framework (AI RMF 1.0)", "NIST — Risk Management Framework for Information Systems", "PMI — PMBOK Guide 7th Edition (Uncertainty)"]), { x: 0.5, y: 1.3, w: 4.4, h: 3.6 });
-  T(s, grp("ความเสี่ยงด้านความปลอดภัยและ AI", ["OWASP Top 10", "OWASP Top 10 for LLM Applications", "OWASP Risk Rating Methodology", "สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล — PDPA"]).concat(grp("เทคนิคและงานวิจัย", ["Gary Klein — Performing a Project Premortem, HBR", "Google SRE Book — Postmortem Culture: Learning from Failure", "Google SRE Book — Embracing Risk", "Flyvbjerg & Budzier — Why Your IT Project May Be Riskier Than You Think, HBR"])), { x: 5.1, y: 1.3, w: 4.4, h: 3.8 }); }
+  T(s, grp("มาตรฐานและกรอบ", ["ISO 31000 — Risk management guidelines", "ISO/IEC 27005 — Information security risk management", "NIST — AI Risk Management Framework (AI RMF 1.0)", "NIST — Risk Management Framework for Information Systems", "ISO/IEC 42001 — AI management system", "European Commission — AI Act", "PMI — PMBOK Guide 7th Edition (Uncertainty; ปัจจุบันมีฉบับที่ 8 แล้ว)"]), { x: 0.5, y: 1.3, w: 2.9, h: 3.7 });
+  T(s, grp("ความเสี่ยงด้านความปลอดภัยและ AI", ["OWASP Top 10:2025", "OWASP Top 10 for Agentic Applications (9 ธ.ค. 2025)", "OWASP Top 10 for LLM Applications", "OWASP Risk Rating Methodology", "CISA — Software Bill of Materials (SBOM)", "SLSA — Supply-chain Levels for Software Artifacts", "สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล — PDPA"]), { x: 3.6, y: 1.3, w: 2.9, h: 3.7 });
+  T(s, grp("เทคนิคและงานวิจัย", ["Gary Klein — Performing a Project Premortem, HBR", "Google SRE Book — Postmortem Culture: Learning from Failure", "Google SRE Book — Embracing Risk", "Flyvbjerg & Budzier — Why Your IT Project May Be Riskier Than You Think, HBR"]).map(r => (r.options.paraSpaceAfter = 3, r)), { x: 6.7, y: 1.3, w: 2.8, h: 3.7 }); }
 
 L.save(pres, "R02-risk-management.pptx").then(() => console.log("saved"));

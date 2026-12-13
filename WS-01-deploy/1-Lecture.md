@@ -275,10 +275,14 @@ flowchart LR
 > ก่อนเริ่ม ผู้ร่วมทดลองคาดว่า AI จะทำให้เร็วขึ้น 24% และหลังทำเสร็จก็ยังเชื่อว่าเร็วขึ้น 20%
 > แต่เวลาที่วัดได้จริงคือ **ใช้เวลานานขึ้น 19%**
 > ผู้วิจัยระบุว่าผลอาจเปลี่ยนไปเมื่อเครื่องมือพัฒนาขึ้น และไม่ควรสรุปว่าใช้ได้กับงานทุกประเภท
+> ต่อมา METR อัปเดตเมื่อ 24 กุมภาพันธ์ 2026 ว่าผลปี 2025 ล้าสมัยแล้ว คาดว่าตอนนี้นักพัฒนาเร็วขึ้นมากกว่านั้น
+> แต่หลักฐานรอบใหม่ยังอ่อน เพราะนักพัฒนาจำนวนมากไม่อยากทำงานโดยไม่มี AI จึงถอนตัวหรือเลือกงาน และ METR กำลังออกแบบการทดลองใหม่
+> ดังนั้น 19% เป็นภาพของช่วงต้นปี 2025 ไม่ใช่ข้อสรุปปัจจุบัน
 > ข้อสรุปที่ใช้ในวิชานี้คือ ความรู้สึกว่าเร็วไม่ใช่หลักฐาน ต้องวัดจริง เช่น commit-to-live time ใน lab
 >
 > อ้างอิง:
 > [Becker et al., *Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity*, arXiv:2507.09089](https://arxiv.org/abs/2507.09089) ·
+> [METR — We are Changing our Developer Productivity Experiment Design (24 ก.พ. 2026)](https://metr.org/blog/2026-02-24-uplift-update/) ·
 > [ITPro](https://www.itpro.com/software/development/think-ai-coding-tools-are-speeding-up-work-think-again-theyre-actually-slowing-developers-down)
 
 ผู้ที่กด merge เป็นผู้รับผิดชอบ code นั้น ไม่ว่าผู้เขียนจะเป็นคนหรือ AI

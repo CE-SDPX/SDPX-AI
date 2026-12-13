@@ -227,7 +227,15 @@ flowchart LR
 ความเสี่ยงด้านความปลอดภัยต่างจากข้ออื่นตรงที่ผลกระทบไม่ได้จบที่โครงการของเรา
 ข้อมูลผู้ใช้ที่รั่วไปแล้วเรียกคืนไม่ได้ และในไทยมี PDPA กำกับด้วย
 
-ใช้ OWASP Top 10 เป็น checklist ตั้งต้น สิ่งที่ต้องจำในเรื่อง risk คือ
+ใช้ OWASP Top 10 ฉบับล่าสุด (OWASP Top 10:2025) เป็น checklist ตั้งต้น ฉบับนี้มีหมวด A03 Software Supply Chain Failures
+และ A10 Mishandling of Exceptional Conditions
+
+เรื่อง supply chain มีเครื่องมือรองรับสองอย่างที่ควรรู้จัก อย่างแรกคือ SBOM (Software Bill of Materials)
+ที่ CISA เรียกว่ารายการส่วนประกอบของซอฟต์แวร์ เหมือนรายการวัตถุดิบ มีสองรูปแบบหลักคือ SPDX (ISO/IEC 5962:2021)
+และ CycloneDX (ECMA-424) อย่างที่สองคือ SLSA ซึ่งเป็นกรอบมาตรฐานและการควบคุมเพื่อป้องกันการแก้ไขแอบแฝงและรักษาความสมบูรณ์ของ package
+เมื่อ AI แนะนำ dependency ที่ไม่มีใครตรวจ รายการ SBOM ทำให้ตอบได้ว่าเราใช้อะไรอยู่ เมื่อมีช่องโหว่ใหม่ประกาศออกมา
+
+สิ่งที่ต้องจำในเรื่อง risk คือ
 ช่องโหว่ด้าน security มักได้คะแนน likelihood ต่ำ แต่ impact สูงสุด จึงต้องดูที่ impact
 
 ---
@@ -247,6 +255,9 @@ flowchart LR
 | Skill atrophy | ทีมอธิบาย code ของตัวเองไม่ได้ | oral defense ทุกสัปดาห์ |
 | Vendor / model drift | โมเดลเปลี่ยนเวอร์ชัน ผลลัพธ์เปลี่ยนตาม | อย่าให้ระบบพึ่ง output ที่ไม่ deterministic โดยไม่มี test คุม |
 
+สำหรับ agent ที่เรียก tool และตัดสินใจต่อเองได้ OWASP ออก OWASP Top 10 for Agentic Applications เมื่อ 9 ธันวาคม 2025
+แยกความเสี่ยงเฉพาะของ agent เช่น Agent Goal Hijack, Tool Misuse, Identity & Privilege Abuse และ Agentic Supply Chain Vulnerabilities
+
 กรอบอ้างอิงที่องค์กรใช้จริงคือ NIST AI Risk Management Framework (AI RMF 1.0)
 ซึ่งแบ่งหน้าที่เป็น 4 กลุ่ม
 
@@ -260,6 +271,17 @@ flowchart LR
     G --- M --- ME --- MA
     MA -.-> G
 ```
+
+ฉบับที่อ้างในเอกสารนี้คือ AI RMF 1.0 (ต้นปี 2023) ส่วนฉบับปรับปรุงให้ตรวจที่หน้าของ NIST โดยตรง
+เพราะตอนที่ปรับเอกสารนี้หน้าดังกล่าวมีการเปลี่ยนแปลงและยังไม่มีฉบับ 1.1 ที่ยืนยันได้
+
+นอกจาก NIST แล้ว องค์กรที่ต้องแสดงหลักฐานต่อลูกค้าหรือผู้ตรวจมักอ้าง ISO/IEC 42001
+ซึ่งเป็นมาตรฐานระบบบริหารจัดการด้าน AI และกฎหมายที่เริ่มมีผลบังคับ คือ EU AI Act
+ตามหน้าของคณะกรรมาธิการยุโรปที่อัปเดต 27 พฤศจิกายน 2026 กฎหมายนี้มีผลบังคับใช้เมื่อ 1 สิงหาคม 2024
+ข้อห้ามและเรื่อง AI literacy ใช้ตั้งแต่ 2 กุมภาพันธ์ 2025 ข้อกำหนดของ general-purpose AI ใช้ตั้งแต่ 2 สิงหาคม 2025
+ส่วนระบบ high-risk ถูกเลื่อนตามชุดแก้ไข (Omnibus) เป็น 2 ธันวาคม 2027 สำหรับกรณีใช้งานตาม Annex III
+และ 2 สิงหาคม 2028 สำหรับระบบที่ฝังในผลิตภัณฑ์ (Annex I) กำหนดการนี้เปลี่ยนได้ ให้ตรวจที่หน้าทางการก่อนใช้งานจริง
+โครงการของวิชานี้ไม่ได้อยู่ภายใต้กฎหมายนี้โดยตรง แต่ถ้าส่งมอบให้ผู้ใช้ในสหภาพยุโรปต้องประเมินแยกต่างหาก
 
 > **กรณีตัวอย่าง**
 > คำถามที่เจอในการสัมภาษณ์งานมากขึ้นเรื่อย ๆ คือ
@@ -363,11 +385,17 @@ flowchart TB
   (https://www.nist.gov/itl/ai-risk-management-framework)
 - NIST — Risk Management Framework for Information Systems
   (https://csrc.nist.gov/projects/risk-management)
-- PMI — PMBOK Guide 7th Edition, performance domain ว่าด้วย *Uncertainty*
+- PMI — PMBOK Guide 7th Edition (ปัจจุบันมีฉบับที่ 8 แล้ว) performance domain ว่าด้วย *Uncertainty*
   (https://www.pmi.org/standards/pmbok)
 
 **ความเสี่ยงด้านความปลอดภัยและ AI**
-- OWASP Top 10 (https://owasp.org/www-project-top-ten/)
+- ISO/IEC 42001 — AI management system (https://www.iso.org/standard/81230.html)
+- European Commission. *AI Act* (https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
+- CISA. *Software Bill of Materials (SBOM)* (https://www.cisa.gov/sbom)
+- SLSA. Supply-chain Levels for Software Artifacts (https://slsa.dev/)
+- OWASP Top 10:2025 (https://top10.owasp.org/2025)
+- OWASP Top 10 for Agentic Applications (9 ธ.ค. 2025)
+  (https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/)
 - OWASP Top 10 for LLM Applications
   (https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - OWASP Risk Rating Methodology

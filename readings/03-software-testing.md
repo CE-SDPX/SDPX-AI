@@ -218,7 +218,7 @@ Testing Trophy ซึ่งให้น้ำหนักกับ integration �
 ## 4. เทคนิคออกแบบ test case
 
 ถ้าเราแค่นึกว่า "น่าจะทดสอบอะไร" test จะกองอยู่ที่ happy path
-เทคนิคด้านล่างเป็นมาตรฐานที่สอนใน ISTQB Foundation Level และเอาไปใช้ได้ทันที
+เทคนิคด้านล่างเป็นมาตรฐานที่สอนใน ISTQB Foundation Level (หลักสูตรปัจจุบันคือ CTFL v4.0) และเอาไปใช้ได้ทันที
 
 ### 4.1 Equivalence Partitioning: แบ่งกลุ่มค่าที่ให้ผลเหมือนกัน
 
@@ -909,7 +909,7 @@ flowchart TD
 
 - ข้อ 1: ให้คนเขียนหรืออนุมัติ AC และ assertion ก่อน แล้วค่อยให้ agent เขียน implementation
   หรืออย่างน้อยให้คนละรอบหรือคนละ context กัน
-- ข้อ 2: ใส่ข้อห้ามลงใน prompt และใน `AGENTS.md` ว่าห้ามแก้ไฟล์ test
+- ข้อ 2: ใส่ข้อห้ามลงใน prompt และใน `AGENTS.md` (รูปแบบไฟล์ที่ coding agent หลายตัวอ่านได้) ว่าห้ามแก้ไฟล์ test
   แล้วตรวจด้วย `git diff --stat` ทุกครั้งก่อน commit
 - ข้อ 3: อ่าน assertion ทุกบรรทัด และใช้ mutation testing ตรวจซ้ำ
 - ข้อ 4: การตัดสินใจ go/no-go ต้องมีชื่อคนกำกับเสมอ ตาม RACI
@@ -952,13 +952,17 @@ flowchart TD
 ## เอกสารอ้างอิง
 
 **มาตรฐานและหลักสูตร**
-- ISTQB — Certified Tester Foundation Level Syllabus
-  (https://www.istqb.org/certifications/certified-tester-foundation-level)
+- ISTQB — Certified Tester Foundation Level Syllabus (v4.0 / v4.0.1)
+  (https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0)
+- ISTQB — Certified Tester Testing with Generative AI (CT-GenAI) หลักสูตรต่อยอดจาก CTFL
+  สำหรับการใช้ generative AI ในงานทดสอบ (https://istqb.org/certifications/gen-ai/)
 - ISO/IEC/IEEE 29119 — Software Testing standard (https://www.iso.org/standard/81291.html)
 - ISO/IEC 25010 — คุณลักษณะคุณภาพของซอฟต์แวร์ (https://www.iso.org/standard/78176.html)
 - IEEE 1044 — Standard Classification for Software Anomalies ที่มาของการจัดหมวด defect
   (https://standards.ieee.org/ieee/1044/4207/)
 - ISTQB Glossary — นิยามศัพท์ที่ใช้อ้างอิงในอุตสาหกรรม (https://glossary.istqb.org/)
+- Linux Foundation. *Formation of the Agentic AI Foundation* (9 ธ.ค. 2025) ที่มาของมาตรฐาน AGENTS.md และ MCP
+  (https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)
 
 **บทความอ้างอิงหลัก**
 - Martin Fowler — *Test Pyramid* (https://martinfowler.com/bliki/TestPyramid.html)

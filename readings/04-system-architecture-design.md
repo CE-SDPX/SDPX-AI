@@ -637,6 +637,9 @@ flowchart TB
 | ต้นทุนต่อคำขอไม่คงที่ | วัด token ต่อคำขอ ตั้งเพดาน และเฝ้าดูเหมือน metric อื่น |
 | agent ที่ทำงานเองได้ | จำกัดสิทธิ์ให้น้อยที่สุด และให้คนอนุมัติก่อนทำสิ่งที่ย้อนกลับไม่ได้ |
 
+ระบบที่ใช้ LLM ควรเก็บข้อมูล trace และ metric ด้วยมาตรฐานเปิด OpenTelemetry เป็นโครงการของ CNCF ที่เป็นกลางต่อผู้ขายและเครื่องมือ
+รองรับ traces, metrics และ logs ตัวมันไม่ใช่ backend สำหรับดูผล จึงต้องต่อกับเครื่องมือแสดงผลที่ทีมเลือกเอง
+
 LLM เป็น dependency ภายนอกที่ไม่น่าเชื่อถือ ให้ปฏิบัติกับมันเหมือน third-party API
 ที่ช้าได้ ล่มได้ และตอบผิดได้ ไม่ใช่เหมือนฟังก์ชันในระบบของเรา
 
@@ -817,7 +820,7 @@ ADR ที่ล้าสมัยไม่ต้องลบ ให้เปล
 - test ที่ตรวจว่าไม่มี layer ล่างเรียก layer บน
 - threshold ของ load test ที่ทำให้ CI แดงถ้า p95 เกินที่ตกลงไว้
 - การตรวจว่า response ของ API ยังตรงกับ `openapi.yaml`
-- การสแกน dependency ที่มีช่องโหว่ในทุก PR
+- การสแกน dependency ที่มีช่องโหว่ในทุก PR และสร้าง SBOM เก็บไว้กับทุก release
 
 ตรงนี้คือจุดที่สถาปัตยกรรมกลายเป็นส่วนหนึ่งของ loop จริง ๆ
 จากข้อตกลงบนกระดาษ กลายเป็นสัญญาณที่แดงได้ภายในไม่กี่นาที
@@ -840,7 +843,8 @@ flowchart TB
 
 สิ่งที่ควรทำเป็นรูปธรรม
 
-1. เขียนขอบเขตให้ agent อ่านได้ `AGENTS.md` ควรบอกว่าโมดูลไหนทำอะไร
+1. เขียนขอบเขตให้ agent อ่านได้ `AGENTS.md` (ปัจจุบันเป็นรูปแบบที่เครื่องมือ coding agent หลายตัวรองรับ และถูกบริจาคให้
+   Agentic AI Foundation ของ Linux Foundation พร้อมกับ MCP เมื่อธันวาคม 2025) ควรบอกว่าโมดูลไหนทำอะไร
    ห้ามข้ามขอบเขตไหน และไฟล์ไหนห้ามแตะ
 2. เก็บ diagram เป็น Mermaid ใน repo เพราะ agent อ่านข้อความได้ แต่อ่านรูปในสไลด์ไม่ได้
 3. ให้ ADR อยู่ใน repo เพื่อไม่ให้ agent เสนอทางที่ทีมเคยปฏิเสธไปแล้ว
@@ -852,6 +856,17 @@ flowchart TB
 > ให้ใช้ AI สำรวจทางเลือกและข้อดีข้อเสีย แล้วให้คนเป็นคนเลือก และเขียนเหตุผลลง ADR
 
 ---
+
+**Spec-driven development**
+
+แนวทางนี้คือการเขียนข้อกำหนด (spec) ก่อน แล้วให้ agent แปลงเป็นแผน งานย่อย และ code
+GitHub Spec Kit เป็นตัวอย่างเครื่องมือโอเพนซอร์ส ที่แบ่งขั้นเป็น constitution, specify, plan, tasks และ implement
+ซึ่งตรงกับวิธีที่วิชานี้ใช้อยู่แล้ว คือ PRD และ AC มาก่อน code
+
+Birgitta Böckeler เขียนบน martinfowler.com (ตุลาคม 2025) ว่าลองใช้ Kiro และ Spec Kit แล้วพบข้อควรระวัง
+คือ workflow เดียวไม่เหมาะกับงานทุกขนาด (กับบั๊กเล็ก ๆ เหมือนใช้ค้อนปอกเปลือกถั่ว)
+การรีวิวไฟล์ markdown จำนวนมากอาจเหนื่อยกว่ารีวิว code และ agent ไม่ได้ทำตาม spec เสมอไป
+จึงต้องตรวจผลด้วย test เหมือนเดิม spec ไม่ได้แทนที่การตรวจ
 
 ## 10. Checklist ก่อนบอกว่าออกแบบเสร็จ
 
@@ -911,3 +926,9 @@ flowchart TB
 - Microsoft. *Threat Modeling / STRIDE*
   (https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats)
 - OWASP. Threat Modeling (https://owasp.org/www-community/Threat_Modeling)
+- OpenTelemetry. *What is OpenTelemetry?* (https://opentelemetry.io/docs/what-is-opentelemetry/)
+- GitHub. *Spec Kit* (https://github.com/github/spec-kit)
+- Böckeler. *Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl* (15 ต.ค. 2025)
+  (https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)
+- Linux Foundation. *Formation of the Agentic AI Foundation* (9 ธ.ค. 2025) ครอบคลุม MCP และ AGENTS.md
+  (https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)

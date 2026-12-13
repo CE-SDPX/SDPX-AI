@@ -203,12 +203,31 @@ caseSlide(pres, S2, { title: "กรณีตัวอย่าง: ประช
   ref(s, NSB + " (นำกรอบมาวิเคราะห์ AI ตามที่ reading สรุป)"); }
 
 // 28 evidence
-{ const s = lightSlide(pres, S7, "หลักฐานเชิงประจักษ์ยังไม่นิ่ง และขัดแย้งกันเอง", "งานวิจัย 3 ชิ้นให้ผลต่างกัน Copilot RCT เร็วขึ้น 56% ในงานเดี่ยวที่โจทย์ชัด METR ช้าลง 19% กับนักพัฒนาที่รู้ repo ดี DORA พบว่าระดับระบบแย่ลงแม้ผลิตภาพรายบุคคลเพิ่ม ความขัดแย้งนี้มีเหตุผล");
-  const e = [["GitHub Copilot RCT", "Peng et al., 2023", "งานเดี่ยวที่โจทย์ชัด: เขียน HTTP server ด้วย JavaScript", "เร็วขึ้น ~56%", K.greenT, K.green], ["METR RCT", "2025", "นักพัฒนา open source ประสบการณ์เฉลี่ย 5 ปี กับ repo ตัวเอง 246 งานจริง", "ช้าลง 19%", K.redT, K.red], ["DORA State of DevOps", "2024", "ทีมทั่วโลก ความสัมพันธ์ระหว่างการใช้ AI กับตัวชี้วัดการส่งมอบ", "ใช้ AI +25% : throughput -1.5% และ stability -7.2% ส่วนผลิตภาพรายบุคคลและความพึงพอใจเพิ่ม", K.amberT, "B5651D"]];
+{ const s = lightSlide(pres, S7, "หลักฐานเชิงประจักษ์ยังไม่นิ่ง และขัดแย้งกันเอง (ภาพช่วงปี 2023 ถึง 2025)", "งานวิจัย 3 ชิ้นนี้ให้ผลต่างกัน Copilot RCT เร็วขึ้น 56% ในงานเดี่ยวที่โจทย์ชัด METR ช่วงต้นปี 2025 ช้าลง 19% กับนักพัฒนาที่รู้ repo ดี DORA ปี 2024 พบว่าระดับระบบแย่ลงแม้ผลิตภาพรายบุคคลเพิ่ม ความขัดแย้งนี้มีเหตุผล สองสไลด์ถัดไปคือการอัปเดตของ METR และ DORA ในปี 2025 ถึง 2026 ซึ่งทำให้ตัวเลขชุดนี้เป็นภาพของช่วงเวลานั้น ไม่ใช่ข้อสรุปปัจจุบัน");
+  const e = [["GitHub Copilot RCT", "Peng et al., 2023", "งานเดี่ยวที่โจทย์ชัด: เขียน HTTP server ด้วย JavaScript", "เร็วขึ้น ~56%", K.greenT, K.green], ["METR RCT", "ต้นปี 2025", "นักพัฒนา open source ประสบการณ์เฉลี่ย 5 ปี กับ repo ตัวเอง 246 งานจริง", "ช้าลง 19%", K.redT, K.red], ["DORA State of DevOps", "ปี 2024", "ทีมทั่วโลก ความสัมพันธ์ระหว่างการใช้ AI กับตัวชี้วัดการส่งมอบ", "ใช้ AI +25% : throughput -1.5% และ stability -7.2% ส่วนผลิตภาพรายบุคคลและความพึงพอใจเพิ่ม", K.amberT, "B5651D"]];
   e.forEach((a, i) => { const y = 1.3 + i * 1.2; box(s, pres, 0.5, y, 9, 1.1, K.paper); box(s, pres, 6.2, y, 3.3, 1.1, a[4]);
     T(s, [{ text: a[0], options: { bold: true, fontSize: 14, breakLine: true } }, { text: a[1], options: { fontSize: 11, color: K.mute } }], { x: 0.7, y, w: 1.9, h: 1.1, valign: "middle" });
     T(s, a[2], { x: 2.7, y, w: 3.4, h: 1.1, fontSize: 12, valign: "middle" }); T(s, a[3], { x: 6.35, y, w: 3.0, h: 1.1, fontSize: i === 2 ? 11 : 16, bold: true, color: a[5], valign: "middle", align: i === 2 ? "left" : "center" }); });
   ref(s, "Peng et al. (2023); METR (2025); DORA, Accelerate State of DevOps Report 2024"); }
+
+// 28b METR 2026
+{ const s = lightSlide(pres, S7, "METR อัปเดต ก.พ. 2026: ผลปี 2025 ล้าสมัยแล้ว", "METR รายงานการทดลองรอบใหม่ มีนักพัฒนา 57 คน 143 repo และกว่า 800 งาน METR ระบุว่าผล 19% ของปี 2025 ล้าสมัยแล้ว และคาดว่าตอนนี้นักพัฒนาเร็วขึ้นมากกว่านั้น แต่หลักฐานรอบใหม่ยังอ่อน เพราะนักพัฒนาจำนวนมากไม่อยากทำงานโดยไม่มี AI จึงถอนตัวหรือเลือกงานเอง METR กำลังออกแบบการทดลองใหม่ จุดที่ต้องย้ำคือ ห้ามเล่าผล 19% ว่าเป็นข้อสรุปล่าสุด");
+  big(s, 0.5, 1.3, 2.8, "57 คน", "นักพัฒนาในรอบใหม่", K.tealT, K.teal, 1.5, 26);
+  big(s, 3.6, 1.3, 2.8, "143 repo", "ที่ใช้ในการทดลอง", K.tealT, K.teal, 1.5, 26);
+  big(s, 6.7, 1.3, 2.8, "800+ งาน", "งานที่รายงานในรอบใหม่", K.tealT, K.teal, 1.5, 26);
+  box(s, pres, 0.5, 3.0, 4.4, 1.95, K.greenT); T(s, [{ text: "METR สรุปว่า", options: { bold: true, breakLine: true, fontSize: 14, color: K.green } }, { text: "ผลปี 2025 ล้าสมัยแล้ว คาดว่าตอนนี้นักพัฒนาเร็วขึ้นมากกว่านั้น", options: { fontSize: 13 } }], { x: 0.7, y: 3.0, w: 4.0, h: 1.95, valign: "middle" });
+  box(s, pres, 5.1, 3.0, 4.4, 1.95, K.amberT); T(s, [{ text: "แต่หลักฐานรอบใหม่ยังอ่อน", options: { bold: true, breakLine: true, fontSize: 14, color: "B5651D" } }, { text: "นักพัฒนาจำนวนมากไม่อยากทำงานโดยไม่มี AI จึงถอนตัวหรือเลือกงาน METR กำลังออกแบบการทดลองใหม่", options: { fontSize: 13 } }], { x: 5.3, y: 3.0, w: 4.0, h: 1.95, valign: "middle" });
+  ref(s, "METR (24 ก.พ. 2026), We are Changing our Developer Productivity Experiment Design"); }
+
+// 28c DORA 2025
+{ const s = lightSlide(pres, S7, "DORA 2025 ให้ภาพต่างจากปี 2024", "DORA ปี 2025 สำรวจผู้ทำงานเกือบ 5,000 คน และ 90% ใช้ AI การใช้ AI สัมพันธ์กับ throughput ที่สูงขึ้น ซึ่งกลับทิศจากปี 2024 แต่ยังต้องทำให้แน่ใจว่าซอฟต์แวร์ถูกต้องก่อนส่งถึงผู้ใช้ DORA สรุปว่า AI ขยายจุดแข็งและจุดอ่อนที่องค์กรมีอยู่เดิม หลักฐานเปลี่ยนเร็ว METR ติดป้ายผลปี 2025 ว่าล้าสมัย และ DORA 2025 ต่างจาก 2024 ตัวเลขจึงเป็นภาพของแต่ละช่วงเวลา ไม่ใช่ข้อสรุปถาวร");
+  big(s, 0.5, 1.3, 2.8, "~5,000 คน", "ผู้ตอบแบบสำรวจทั่วโลก", K.tealT, K.teal, 1.5, 26);
+  big(s, 3.6, 1.3, 2.8, "90%", "ใช้ AI", K.tealT, K.teal, 1.5, 26);
+  big(s, 6.7, 1.3, 2.8, "throughput สูงขึ้น", "กลับทิศจากปี 2024", K.greenT, K.green, 1.5, 18);
+  box(s, pres, 0.5, 3.0, 4.4, 1.0, K.amberT); T(s, [{ text: "ยังเป็นความท้าทาย: ", options: { bold: true, fontSize: 13 } }, { text: "ทำให้แน่ใจว่าซอฟต์แวร์ถูกต้องก่อนส่งถึงผู้ใช้", options: { fontSize: 13 } }], { x: 0.7, y: 3.0, w: 4.0, h: 1.0, valign: "middle" });
+  box(s, pres, 5.1, 3.0, 4.4, 1.0, K.paper); T(s, "AI ขยายจุดแข็งและจุดอ่อนที่องค์กรมีอยู่เดิม", { x: 5.3, y: 3.0, w: 4.0, h: 1.0, fontSize: 13, bold: true, valign: "middle" });
+  box(s, pres, 0.5, 4.2, 9, 0.8, K.redT); T(s, "หลักฐานเปลี่ยนเร็ว METR ติดป้ายผลปี 2025 ว่าล้าสมัย และ DORA 2025 ต่างจาก 2024 ตัวเลขจึงเป็นภาพของแต่ละช่วงเวลา ไม่ใช่ข้อสรุปถาวร", { x: 0.7, y: 4.2, w: 8.6, h: 0.8, fontSize: 12, bold: true, valign: "middle" });
+  ref(s, "DORA (2025), State of AI-assisted Software Development; DORA, Accelerate State of DevOps Report 2024"); }
 
 // 29 explained + METR gap
 { const s = lightSlide(pres, S7, "อธิบายความขัดแย้งด้วยกรอบของ Brooks", "งานใหม่ในโจทย์ชัดเป็น accidental เป็นส่วนใหญ่ AI จึงช่วยมาก งานในระบบเก่าที่ตัวเองรู้ดีเป็น essential เป็นส่วนใหญ่ AI ช่วยน้อยและเพิ่มต้นทุนตรวจสอบ ระดับระบบจะเร็วขึ้นก็ต่อเมื่อขั้น Verify ขยายตามทัน");
@@ -217,18 +236,18 @@ caseSlide(pres, S2, { title: "กรณีตัวอย่าง: ประช
   box(s, pres, 0.5, 2.7, 9, 0.55, K.paper); T(s, "ระดับบุคคลเร็วขึ้น แล้วระดับระบบเร็วขึ้นด้วยไหม", { x: 0.5, y: 2.7, w: 9, h: 0.55, align: "center", valign: "middle", fontSize: 14, bold: true });
   box(s, pres, 0.5, 3.45, 4.4, 1.5, K.amberT); T(s, [{ text: "ถ้า Verify ขยายตามไม่ทัน", options: { bold: true, breakLine: true, fontSize: 13 } }, { text: "ไม่ คอขวดย้ายไปที่ review และ stability", options: { fontSize: 13 } }], { x: 0.7, y: 3.45, w: 4.0, h: 1.5, valign: "middle" });
   box(s, pres, 5.1, 3.45, 4.4, 1.5, K.greenT); T(s, [{ text: "ถ้าลงทุนกับ test และ CI ด้วย", options: { bold: true, breakLine: true, fontSize: 13 } }, { text: "ใช่ ระดับระบบเร็วขึ้นด้วย", options: { fontSize: 13 } }], { x: 5.3, y: 3.45, w: 4.0, h: 1.5, valign: "middle" });
-  ref(s, NSB + "; METR (2025); DORA 2024"); }
+  ref(s, NSB + "; METR (2025); DORA, Accelerate State of DevOps Report 2024"); }
 
 // 30 METR numbers
-{ const s = lightSlide(pres, S7, "ผลจาก METR: ช่องว่าง 39 จุดคือสิ่งที่น่าสนใจ", "สิ่งที่น่าสนใจที่สุดในผล METR ไม่ใช่ 19% แต่เป็นช่องว่าง 39 จุดระหว่างที่เกิดจริงกับที่ผู้เข้าร่วมเชื่อ นี่คือ automation bias ที่วัดเป็นตัวเลขได้ จึงต้องวัดของจริงแทนการถามความรู้สึก");
-  big(s, 0.5, 1.3, 2.8, "ช้าลง 19%", "สิ่งที่เกิดขึ้นจริงเมื่อใช้ AI", K.redT, K.red, 1.9, 26);
+{ const s = lightSlide(pres, S7, "ผลจาก METR 2025: ช่องว่าง 39 จุดคือสิ่งที่น่าสนใจ", "สิ่งที่น่าสนใจที่สุดในผล METR ปี 2025 (ซึ่ง METR ระบุภายหลังว่าล้าสมัยแล้ว) ไม่ใช่ 19% แต่เป็นช่องว่าง 39 จุดระหว่างที่เกิดจริงกับที่ผู้เข้าร่วมเชื่อ นี่คือ automation bias ที่วัดเป็นตัวเลขได้ จึงต้องวัดของจริงแทนการถามความรู้สึก");
+  big(s, 0.5, 1.3, 2.8, "ช้าลง 19%", "สิ่งที่เกิดขึ้นจริง (ต้นปี 2025)", K.redT, K.red, 1.9, 26);
   big(s, 3.6, 1.3, 2.8, "เร็วขึ้น 20%", "สิ่งที่ผู้เข้าร่วมเชื่อว่าเกิดขึ้น", K.greenT, K.green, 1.9, 26);
   big(s, 6.7, 1.3, 2.8, "39 จุด", "ช่องว่างระหว่างความจริงกับความเชื่อ", K.amberT, "B5651D", 1.9, 26);
   box(s, pres, 0.5, 3.45, 9, 1.45, K.paper); T(s, [{ text: "นี่คือ automation bias ที่วัดเป็นตัวเลขได้", options: { bold: true, breakLine: true, fontSize: 15, color: K.teal } }, { text: "จึงต้องวัดของจริง แทนการถามความรู้สึก", options: { fontSize: 15 } }], { x: 0.75, y: 3.45, w: 8.5, h: 1.45, valign: "middle" });
   ref(s, "METR (2025), Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity"); }
 
 // 31 case METR
-caseSlide(pres, S7, { title: "กรณีตัวอย่าง: อ่านผล METR ให้ถูก", tag: "อย่าอ่านผิดแบบนี้", facts: ["อย่าอ่านผลว่า \"อย่าใช้ AI\"", "มันวัดในบริบทเฉพาะมาก คือคนที่เชี่ยวชาญ repo ของตัวเองอยู่แล้ว", "เป็นสถานการณ์ที่ AI ได้เปรียบน้อยที่สุด", "ผลของเครื่องมือขึ้นกับว่างานเป็น accident หรือ essence เป็นหลัก"], principle: "คำถามก่อนหยิบเครื่องมือ", takeaway: "\"งานตรงหน้าเป็นแบบไหน\"", refs: "METR (2025)",
+caseSlide(pres, S7, { title: "กรณีตัวอย่าง: อ่านผล METR ให้ถูก", tag: "อย่าอ่านผิดแบบนี้", facts: ["อย่าอ่านผลว่า \"อย่าใช้ AI\"", "มันวัดในบริบทเฉพาะมาก คือคนที่เชี่ยวชาญ repo ของตัวเองอยู่แล้ว", "เป็นสถานการณ์ที่ AI ได้เปรียบน้อยที่สุด", "ผลของเครื่องมือขึ้นกับว่างานเป็น accident หรือ essence เป็นหลัก"], principle: "คำถามก่อนหยิบเครื่องมือ", takeaway: "\"งานตรงหน้าเป็นแบบไหน\"", refs: "METR (2025); METR (24 ก.พ. 2026)",
   notes: "ย้ำว่าผลวิจัยต้องอ่านพร้อมบริบท การวัดครั้งนี้เป็นกรณีที่ AI ได้เปรียบน้อยที่สุด จึงไม่ใช่ข้อสรุปว่าห้ามใช้ AI คำถามที่ควรถามคือ งานตรงหน้าเป็น accident หรือ essence" });
 
 // 32 considerations
@@ -278,7 +297,7 @@ const gl = [["Man-month", "คน 1 คน ทำงาน 1 เดือน ห
 
 // 40 Ref
 { const s = lightSlide(pres, S10, "Ref", "สไลด์นี้รวมเอกสารอ้างอิงทั้งหมดของบท ผู้เรียนควรเช็กกับแหล่งต้นฉบับก่อนเชื่อ");
-  const refs = ["Brooks. The Mythical Man-Month: Essays on Software Engineering, Anniversary Edition (1995), Addison-Wesley", "Brooks. No Silver Bullet: Essence and Accident in Software Engineering (1986) (cs.unc.edu/techreports/86-020.pdf)", "Brooks. The Design of Design (2010)", "ACM. Turing Award ปี 1999 ของ Frederick Brooks (amturing.acm.org)", "Martin Fowler. Conway's Law; Yagni (martinfowler.com/bliki)", "DORA. Accelerate State of DevOps Report; Report 2024 (dora.dev)", "Peng, Kalliamvakou, Cihon & Demirer. The Impact of AI on Developer Productivity: Evidence from GitHub Copilot (2023) (arxiv.org/abs/2302.06590)", "METR. Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (2025) (arxiv.org/abs/2507.09089)", "U.S. GAO. Denver International Airport: Impact of the Delayed Baggage System (GAO/RCED-95-35BR)", "U.S. SEC. Knight Capital Americas LLC, Release No. 34-70694 (2013)", "UK National Audit Office. National Programme for IT in the NHS", "U.S. GAO. HealthCare.gov (GAO-14-694)"];
+  const refs = ["Brooks. The Mythical Man-Month: Essays on Software Engineering, Anniversary Edition (1995), Addison-Wesley", "Brooks. No Silver Bullet: Essence and Accident in Software Engineering (1986) (cs.unc.edu/techreports/86-020.pdf)", "Brooks. The Design of Design (2010)", "ACM. Turing Award ปี 1999 ของ Frederick Brooks (amturing.acm.org)", "Martin Fowler. Conway's Law; Yagni (martinfowler.com/bliki)", "DORA. Accelerate State of DevOps Report; Report 2024 (dora.dev/research/2024/dora-report/)", "DORA. 2025 State of AI-assisted Software Development (dora.dev/dora-report-2025/)", "Peng, Kalliamvakou, Cihon & Demirer. The Impact of AI on Developer Productivity: Evidence from GitHub Copilot (2023) (arxiv.org/abs/2302.06590)", "METR. Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (2025) (arxiv.org/abs/2507.09089)", "METR. We are Changing our Developer Productivity Experiment Design (24 ก.พ. 2026) (metr.org/blog/2026-02-24-uplift-update/)", "U.S. GAO. Denver International Airport: Impact of the Delayed Baggage System (GAO/RCED-95-35BR)", "U.S. SEC. Knight Capital Americas LLC, Release No. 34-70694 (2013)", "UK National Audit Office. National Programme for IT in the NHS", "U.S. GAO. HealthCare.gov (GAO-14-694)"];
   T(s, refs.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < refs.length - 1, paraSpaceAfter: 4 } })), { x: 0.5, y: 1.3, w: 9, h: 3.8, fontSize: 11 }); }
 
 L.save(pres, "R05-mythical-man-month.pptx").then(() => console.log("ok"));

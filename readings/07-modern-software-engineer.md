@@ -338,6 +338,9 @@ flowchart LR
 ทีมที่ปล่อยของบ่อยกว่ามักพังน้อยกว่าและฟื้นเร็วกว่า
 เพราะการปล่อยก้อนใหญ่นาน ๆ ครั้ง คือการสะสมความเสี่ยงไว้ปล่อยพร้อมกัน
 
+รายงาน DORA ปี 2025 เพิ่มเรื่อง AI ว่าการใช้ AI ตอนนี้สัมพันธ์กับ throughput ที่สูงขึ้น
+และ DORA สรุปว่า AI เป็นตัวขยายจุดแข็งและจุดอ่อนที่ทีมมีอยู่เดิม ทีมที่พื้นฐานการส่งมอบดีจึงได้ประโยชน์มากกว่า
+
 Chaos engineering ต่อยอดจากหลักนี้ แทนที่จะรอให้ความล้มเหลวมาเอง
 ก็จงใจสร้างมันขึ้นในสภาพที่คุมได้ เช่น ปิด instance หนึ่งตัวในเวลาทำการ
 เพื่อพิสูจน์ว่าสิ่งที่ออกแบบไว้ทำงานจริง ไม่ใช่แค่ทำงานในเอกสาร
@@ -374,6 +377,12 @@ flowchart TB
 > แต่ทำให้ latency ของ loop ทั้งองค์กรยาวขึ้น ความปลอดภัยทางจิตใจจึงเป็นเรื่องวิศวกรรม
 
 ---
+
+ทีมที่โตขึ้นมักตั้ง platform engineering เพื่อให้ทีมอื่นใช้เส้นทางที่วางไว้แล้ว (golden path หรือ paved road)
+แทนที่จะแต่ละทีมประกอบ pipeline เอง platformengineering.org นิยาม internal developer platform ว่าเป็นชุดเส้นทางที่ให้นักพัฒนาใช้บริการที่ต้องการแบบ self-service
+DORA รายงานว่าปี 2025 องค์กรที่ตอบแบบสำรวจ 90% มี internal developer platform และ 76% มีทีม platform โดยเฉพาะ
+และระบุว่าเมื่อคุณภาพของ platform สูง ผลของการใช้ AI ต่อผลงานขององค์กรจะชัดเจนและเป็นบวก
+แม้ทีมนักศึกษาจะยังไม่มี platform เต็มรูปแบบ แต่ template และ CI ที่ใช้ร่วมกันในโครงการก็เป็นแนวคิดเดียวกันในขนาดเล็ก
 
 ## 6. สี่ด้านนี้ขัดกันเอง และนั่นคือประเด็น
 
@@ -444,7 +453,11 @@ flowchart TB
   (https://aws.amazon.com/architecture/well-architected/)
 
 **ประสิทธิภาพของทีมและการส่งมอบ**
-- DORA. *Accelerate State of DevOps Report* (https://dora.dev/)
+- DORA. *Accelerate State of DevOps Report* (https://dora.dev/) รวมรายงานปี 2025
+  (https://dora.dev/dora-report-2025/)
+- DORA. *Platform engineering* (https://dora.dev/capabilities/platform-engineering/)
+- platformengineering.org. *What is platform engineering?*
+  (https://platformengineering.org/blog/what-is-platform-engineering)
 - Nicole Forsgren, Jez Humble, Gene Kim. *Accelerate: The Science of Lean Software
   and DevOps*
 - Matthew Skelton & Manuel Pais. *Team Topologies* (https://teamtopologies.com/)

@@ -125,18 +125,18 @@ casePlain({ sec: S2, title: "กรณีตัวอย่าง: เอกส�
   box(s, pres, 6.2, 3.95, 3.3, 1.0, K.amberT); T(s, [{ text: "Hybrid", options: { bold: true, fontSize: 14, breakLine: true } }, { text: "แผนใหญ่แบบ predictive งานพัฒนาแบบ adaptive", options: { fontSize: 12 } }], { x: 6.3, y: 3.95, w: 3.1, h: 1.0, valign: "middle", align: "center" }); }
 
 // 15 hybrid + triangle
-{ const s = lightSlide(pres, S4, "Hybrid ในองค์กรไทย และสามเหลี่ยมข้อจำกัด", "องค์กรไทยส่วนใหญ่ใช้ hybrid เพราะสัญญาและงบถูกล็อกแบบ predictive แต่ทีมพัฒนาทำงานเป็นรอบสั้น วิธีจัดการคือล็อกงบและเวลา ให้ scope ยืดหยุ่น สามเหลี่ยมคลาสสิกบอกว่าเลือกได้ 2 จาก 3 แต่ในงานจริงเมื่อผู้บริหารยืนยันทั้ง 3 ด้าน Quality จะถูกลดเงียบ ๆ กลายเป็นหนี้เทคนิค PMBOK Guide ฉบับที่ 7 ยอมรับว่าวิธีบริหารต้องเลือกให้เหมาะกับบริบท");
+{ const s = lightSlide(pres, S4, "Hybrid ในองค์กรไทย และสามเหลี่ยมข้อจำกัด", "องค์กรไทยส่วนใหญ่ใช้ hybrid เพราะสัญญาและงบถูกล็อกแบบ predictive แต่ทีมพัฒนาทำงานเป็นรอบสั้น วิธีจัดการคือล็อกงบและเวลา ให้ scope ยืดหยุ่น สามเหลี่ยมคลาสสิกบอกว่าเลือกได้ 2 จาก 3 แต่ในงานจริงเมื่อผู้บริหารยืนยันทั้ง 3 ด้าน Quality จะถูกลดเงียบ ๆ กลายเป็นหนี้เทคนิค PMBOK Guide ฉบับที่ 7 ยอมรับว่าวิธีบริหารต้องเลือกให้เหมาะกับบริบท ฉบับที่ 8 ออกปลายปี 2025 (พฤศจิกายน 2025 ตามที่สื่อรายงาน) ต่อยอดจากฉบับที่ 7 และปรับหลักการกับ performance domains ให้กระชับขึ้น จำนวนที่แน่นอนและชื่อของแต่ละ domain ให้ตรวจที่ PMI โดยตรง เพราะหน้าเว็บของ PMI เปิดตรวจไม่ได้ตอนปรับเอกสารนี้ ตัวเลข 49 ข้อ 12 หลักการ 8 domains เป็นของฉบับที่ 7");
   box(s, pres, 0.5, 1.3, 4.4, 3.0, K.paper);
   T(s, "องค์กรไทยส่วนใหญ่ใช้ Hybrid", { x: 0.7, y: 1.4, w: 4.0, h: 0.35, fontSize: 15, bold: true, color: K.teal });
-  T(s, [{ text: "สัญญาและงบ: ล็อกแบบ predictive เพราะระบบจัดซื้อบังคับ", options: { bullet: true, breakLine: true, paraSpaceAfter: 6 } }, { text: "ทีมพัฒนา: ทำงานเป็นรอบสั้นแบบ adaptive", options: { bullet: true, breakLine: true, paraSpaceAfter: 6 } }, { text: "วิธีจัดการ: ล็อกงบและเวลา ให้ scope ยืดหยุ่นตามลำดับความสำคัญ", options: { bullet: true } }], { x: 0.7, y: 1.85, w: 4.0, h: 2.4, fontSize: 13 });
+  T(s, [{ text: "สัญญาและงบ: ล็อกแบบ predictive เพราะระบบจัดซื้อบังคับ", options: { bullet: true, breakLine: true, paraSpaceAfter: 6 } }, { text: "ทีมพัฒนา: ทำงานเป็นรอบสั้นแบบ adaptive", options: { bullet: true, breakLine: true, paraSpaceAfter: 6 } }, { text: "วิธีจัดการ: ล็อกงบและเวลา ให้ scope ยืดหยุ่นตามลำดับความสำคัญ", options: { bullet: true, breakLine: true, paraSpaceAfter: 6 } }, { text: "PMBOK ฉบับ 8 ออกปลายปี 2025 ต่อยอดจากฉบับ 7 และปรับให้กระชับขึ้น ตรวจจำนวนและชื่อ domain ที่ PMI", options: { bullet: true } }], { x: 0.7, y: 1.85, w: 4.0, h: 2.4, fontSize: 13 });
   ln(s, 7.0, 1.8, 6.1, 3.3, K.mute, 1.5, false); ln(s, 7.8, 1.8, 8.7, 3.3, K.mute, 1.5, false); ln(s, 6.9, 3.55, 7.9, 3.55, K.mute, 1.5, false);
   box(s, pres, 6.6, 1.3, 1.6, 0.5, K.teal); T(s, "Scope", { x: 6.6, y: 1.3, w: 1.6, h: 0.5, fontSize: 14, bold: true, color: K.white, align: "center", valign: "middle" });
   box(s, pres, 5.3, 3.3, 1.6, 0.5, K.teal); T(s, "Time", { x: 5.3, y: 3.3, w: 1.6, h: 0.5, fontSize: 14, bold: true, color: K.white, align: "center", valign: "middle" });
   box(s, pres, 7.9, 3.3, 1.6, 0.5, K.teal); T(s, "Cost", { x: 7.9, y: 3.3, w: 1.6, h: 0.5, fontSize: 14, bold: true, color: K.white, align: "center", valign: "middle" });
   s.addShape(pres.ShapeType.ellipse, { x: 6.7, y: 2.4, w: 1.4, h: 0.6, fill: { color: K.amber }, line: { color: K.amber, width: 0 } }); T(s, "Quality", { x: 6.7, y: 2.4, w: 1.4, h: 0.6, fontSize: 13, bold: true, align: "center", valign: "middle" });
   T(s, "ผู้บริหารยืนยันทั้ง 3 ด้าน: Quality ถูกลดเงียบ ๆ กลายเป็นหนี้เทคนิค", { x: 5.1, y: 3.9, w: 4.4, h: 0.45, fontSize: 12, bold: true, color: K.ink2, align: "center" });
-  box(s, pres, 0.5, 4.5, 9, 0.5, K.tealT); T(s, "PMBOK Guide ฉบับ 7: จากกระบวนการ 49 ข้อ เป็น 12 หลักการและ 8 performance domains", { x: 0.7, y: 4.5, w: 8.6, h: 0.5, fontSize: 13, bold: true, valign: "middle" });
-  ref(s, "PMI, A Guide to the Project Management Body of Knowledge (PMBOK Guide), 7th Edition"); }
+  box(s, pres, 0.5, 4.5, 9, 0.5, K.tealT); T(s, "PMBOK Guide ฉบับ 7 (7th Edition): จากกระบวนการ 49 ข้อ เป็น 12 หลักการและ 8 performance domains", { x: 0.7, y: 4.5, w: 8.6, h: 0.5, fontSize: 13, bold: true, valign: "middle" });
+  ref(s, "PMI, A Guide to the Project Management Body of Knowledge (PMBOK Guide), 7th Edition และฉบับที่ 8 (ปลายปี 2025)"); }
 
 // 16 WBS 3 กติกา
 { const s = lightSlide(pres, S5, "กติกา 3 ข้อที่ทำให้ WBS ใช้ได้จริง", "ข้อ 1 กฎ 100% ลูกรวมกันต้องได้ขอบเขตของพ่อพอดี ขาดคืองานหาย เกินคือ scope creep ข้อ 2 แตกเป็นของที่ตรวจรับได้ ไม่ใช่การกระทำ เช่น รายงานผล E2E ที่เขียวทั้งชุด ข้อ 3 แตกจนเป็น Work Package ตามกฎ 8/80 คือ 8 ถึง 80 ชั่วโมง และโครงการขนาดวิชาเรียนควรเล็กกว่านั้นคือ 4-16 ชั่วโมงต่อชิ้น");
@@ -259,6 +259,14 @@ casePlain({ sec: S2, title: "กรณีตัวอย่าง: เอกส�
   [["Deployment Frequency", K.tealT], ["Lead Time for Changes", K.tealT], ["Change Failure Rate", K.greenT], ["Failed Deployment Recovery Time", K.greenT]].forEach((v, i) => { const x = 0.5 + i * 2.3; box(s, pres, x, 4.3, 2.15, 0.7, v[1]); T(s, v[0], { x: x + 0.08, y: 4.3, w: 1.99, h: 0.7, fontSize: 11, bold: true, align: "center", valign: "middle" }); });
   ref(s, "DORA, Accelerate State of DevOps Report"); }
 
+// 29b DORA 2025
+{ const s = lightSlide(pres, S8, "รายงาน DORA ปี 2025: AI เป็นตัวขยาย", "รายงาน DORA ปี 2025 สำรวจผู้ทำงานเกือบ 5,000 คน พบว่าการใช้ AI ตอนนี้สัมพันธ์กับ throughput ที่สูงขึ้น ซึ่งกลับทิศจากปีก่อน แต่ยังเหลือโจทย์เรื่องการทำให้แน่ใจว่าซอฟต์แวร์ทำงานถูกต้องก่อนถึงผู้ใช้ DORA สรุปว่า AI เป็นตัวขยาย คือขยายทั้งจุดแข็งและจุดอ่อนที่องค์กรมีอยู่เดิม");
+  box(s, pres, 0.5, 1.3, 2.9, 2.6, K.tealT); T(s, [{ text: "ผู้ตอบแบบสำรวจ", options: { bold: true, fontSize: 13, color: K.teal, breakLine: true, paraSpaceAfter: 6 } }, { text: "เกือบ 5,000 คน", options: { bold: true, fontSize: 20 } }], { x: 0.7, y: 1.4, w: 2.5, h: 2.4 });
+  box(s, pres, 3.55, 1.3, 2.9, 2.6, K.greenT); T(s, [{ text: "AI กับ throughput", options: { bold: true, fontSize: 13, color: K.teal, breakLine: true, paraSpaceAfter: 6 } }, { text: "การใช้ AI ตอนนี้สัมพันธ์กับ throughput ที่สูงขึ้น กลับทิศจากปีก่อน", options: { fontSize: 15 } }], { x: 3.75, y: 1.4, w: 2.5, h: 2.4 });
+  box(s, pres, 6.6, 1.3, 2.9, 2.6, K.amberT); T(s, [{ text: "โจทย์ที่ยังเหลือ", options: { bold: true, fontSize: 13, color: "B5651D", breakLine: true, paraSpaceAfter: 6 } }, { text: "ทำให้แน่ใจว่าซอฟต์แวร์ทำงานถูกต้องก่อนถึงผู้ใช้", options: { fontSize: 15 } }], { x: 6.8, y: 1.4, w: 2.5, h: 2.4 });
+  box(s, pres, 0.5, 4.1, 9, 0.8, K.paper); T(s, "DORA สรุปว่า AI เป็นตัวขยาย คือขยายทั้งจุดแข็งและจุดอ่อนที่องค์กรมีอยู่เดิม", { x: 0.7, y: 4.1, w: 8.6, h: 0.8, fontSize: 16, bold: true, valign: "middle", align: "center" });
+  ref(s, "DORA, Accelerate State of DevOps Report (รายงานปี 2025)"); }
+
 // 30 สรุป
 { const s = darkSlide(pres, S9, "สรุปประเด็นสำคัญ 5 ข้อของบท ให้ทวนทีละข้อและถามว่าข้อไหนยังไม่ชัด");
   T(s, "สรุป", { x: 0.7, y: 0.4, w: 8, h: 0.6, fontSize: 30, bold: true, color: K.amber });
@@ -273,8 +281,8 @@ casePlain({ sec: S2, title: "กรณีตัวอย่าง: เอกส�
 
 // 32 Ref
 { const s = lightSlide(pres, S11, "Ref", "รายการอ้างอิงทั้งหมดของบทนี้ ให้เปิดตรวจกับแหล่งต้นฉบับก่อนเชื่อ เว็บไซต์ของ Princeton บางส่วนปิดกั้นการเข้าถึงแบบอัตโนมัติ ให้เปิดผ่าน browser ปกติ");
-  const a = ["PMI. A Guide to the Project Management Body of Knowledge (PMBOK Guide), 7th Edition", "PMI. Project Management Principles", "Princeton University. PATCO: Project and Technology Consulting Office", "Princeton OIT. IT Governance และ Annual IT Planning Process", "Scrum Guide ฉบับทางการ", "Atlassian. DACI: a decision-making framework", "PMI. Practice Standard for Work Breakdown Structures, 3rd Edition", "Jeff Patton. User Story Mapping"];
-  const b = ["McKinsey & Company ร่วมกับ University of Oxford. Delivering large-scale IT projects on time, on budget, and on value", "Bent Flyvbjerg และ Dan Gardner. How Big Things Get Done (2023)", "DORA. Accelerate State of DevOps Report", "Steve McConnell. Software Estimation: Demystifying the Black Art", "Daniel Kahneman. Thinking, Fast and Slow", "AWS. AI-Driven Development Life Cycle (AI-DLC)", "OWASP. Top 10 for Large Language Model Applications"];
+  const a = ["PMI. A Guide to the Project Management Body of Knowledge (PMBOK Guide), 7th Edition และฉบับที่ 8 ที่ออกปลายปี 2025", "PMI. Project Management Principles", "Princeton University. PATCO: Project and Technology Consulting Office", "Princeton OIT. IT Governance และ Annual IT Planning Process", "Scrum Guide ฉบับทางการ", "Atlassian. DACI: a decision-making framework", "PMI. Practice Standard for Work Breakdown Structures, 3rd Edition", "Jeff Patton. User Story Mapping"];
+  const b = ["McKinsey & Company ร่วมกับ University of Oxford. Delivering large-scale IT projects on time, on budget, and on value", "Bent Flyvbjerg และ Dan Gardner. How Big Things Get Done (2023)", "DORA. Accelerate State of DevOps Report รวมรายงานปี 2025", "Steve McConnell. Software Estimation: Demystifying the Black Art", "Daniel Kahneman. Thinking, Fast and Slow", "AWS. AI-Driven Development Life Cycle (AI-DLC)", "OWASP. Top 10 for Large Language Model Applications"];
   const bl = (arr) => arr.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < arr.length - 1, paraSpaceAfter: 8 } }));
   T(s, bl(a), { x: 0.5, y: 1.3, w: 4.4, h: 3.7, fontSize: 12 }); T(s, bl(b), { x: 5.1, y: 1.3, w: 4.4, h: 3.7, fontSize: 12 }); }
 

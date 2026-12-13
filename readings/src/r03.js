@@ -82,21 +82,21 @@ const bullets = (a, sp = 6) => a.map((t, i) => ({ text: t, options: { bullet: tr
   ref(s, "Martin Fowler — Test Pyramid; Kent C. Dodds — The Testing Trophy and Testing Classifications"); }
 
 // 11 EP + BVA
-{ const s = lightSlide(pres, S2, "แบ่งกลุ่มค่า และทดสอบที่ขอบ", "ถ้าระบบรับอายุ 18 ถึง 65 การทดสอบ 20 21 22 23 ไม่ให้ข้อมูลเพิ่ม เพราะอยู่กลุ่มเดียวกัน เลือกตัวแทนกลุ่มละ 1 ค่า เหลือ 3 test แทน 40 ส่วน boundary value analysis ใช้ความจริงที่ว่า bug ส่วนใหญ่เกิดจากเครื่องหมายที่ควรเป็น <= แต่เขียนเป็น < จึงทดสอบ 17 18 19 และ 64 65 66 รวมสองเทคนิคได้ test 6-8 ตัวที่ครอบคลุมกว่า 40 ตัวที่เขียนสุ่ม");
+{ const s = lightSlide(pres, S2, "แบ่งกลุ่มค่า และทดสอบที่ขอบ", "ถ้าระบบรับอายุ 18 ถึง 65 การทดสอบ 20 21 22 23 ไม่ให้ข้อมูลเพิ่ม เพราะอยู่กลุ่มเดียวกัน เลือกตัวแทนกลุ่มละ 1 ค่า เหลือ 3 test แทน 40 ส่วน boundary value analysis ใช้ความจริงที่ว่า bug ส่วนใหญ่เกิดจากเครื่องหมายที่ควรเป็น <= แต่เขียนเป็น < จึงทดสอบ 17 18 19 และ 64 65 66 รวมสองเทคนิคได้ test 6-8 ตัวที่ครอบคลุมกว่า 40 ตัวที่เขียนสุ่ม เทคนิคออกแบบ test เหล่านี้สอนใน ISTQB Foundation Level หลักสูตรปัจจุบันคือ CTFL v4.0");
   [[0.5, 2.3, "< 18", "ปฏิเสธ", K.redT, K.red], [2.9, 4.2, "18-65", "รับ", K.greenT, K.green], [7.2, 2.3, "> 65", "ปฏิเสธ", K.redT, K.red]].forEach(v => { box(s, pres, v[0], 1.3, v[1], 1.0, v[4]);
     T(s, [{ text: v[2], options: { bold: true, fontSize: 20, color: v[5], breakLine: true } }, { text: v[3], options: { fontSize: 13 } }], { x: v[0], y: 1.3, w: v[1], h: 1.0, align: "center", valign: "middle" }); });
   [[2.85, [17, 18, 19]], [7.15, [64, 65, 66]]].forEach(([b, vals]) => vals.forEach((n, i) => chip(s, pres, b + (i - 1) * 0.65 - 0.26, 2.45, n, i === 1 ? K.teal : K.amber, i === 1 ? K.white : K.ink, 0.52)));
   box(s, pres, 0.5, 3.15, 4.4, 1.2, K.paper); T(s, [{ text: "Equivalence Partitioning", options: { bold: true, fontSize: 13, color: K.teal, breakLine: true } }, { text: "20, 21, 22, 23 อยู่กลุ่มเดียวกัน ไม่ให้ข้อมูลเพิ่ม เลือกตัวแทนกลุ่มละ 1 ค่า เหลือ 3 test แทน 40", options: { fontSize: 12 } }], { x: 0.7, y: 3.15, w: 4.0, h: 1.2, valign: "middle" });
   box(s, pres, 5.1, 3.15, 4.4, 1.2, K.paper); T(s, [{ text: "Boundary Value Analysis", options: { bold: true, fontSize: 13, color: K.teal, breakLine: true } }, { text: "bug ส่วนใหญ่เกิดจาก < ที่ควรเป็น <= จึงทดสอบที่ขอบและรอบ ๆ ขอบ: 17, 18, 19 และ 64, 65, 66", options: { fontSize: 12 } }], { x: 5.3, y: 3.15, w: 4.0, h: 1.2, valign: "middle" });
   box(s, pres, 0.5, 4.5, 9, 0.5, K.amberT); T(s, "รวมสองเทคนิค: test 6-8 ตัวครอบคลุมกว่า test 40 ตัวที่เขียนสุ่ม", { x: 0.7, y: 4.5, w: 8.6, h: 0.5, fontSize: 14, bold: true, valign: "middle" });
-  ref(s, "ISTQB — Certified Tester Foundation Level Syllabus"); }
+  ref(s, "ISTQB — Certified Tester Foundation Level Syllabus (CTFL v4.0 / v4.0.1)"); }
 
 // 12 Decision table + pairwise
 { const s = lightSlide(pres, S2, "Decision Table และ Pairwise", "decision table ใช้เมื่อเงื่อนไขหลายตัวมาเจอกัน ประโยชน์ที่มากกว่าการได้ test case คือทำให้เจอช่องที่ spec ไม่ได้บอก ระหว่างทำตารางมักพบแถวที่ไม่มีใครตอบได้ว่าผลควรเป็นอะไร นั่นคือ requirement ที่หายไป ส่วน pairwise ใช้เมื่อการรวมกันเยอะเกินไป เช่น 5 ตัวเลือก ตัวละ 4 ค่า มี 1,024 แบบ ถ้าให้ทุกคู่ของค่าปรากฏอย่างน้อยหนึ่งครั้งจะเหลือไม่กี่สิบกรณี");
   rowsTable(s, pres, [["1", "ใช่", "ใช่", "ใช่", "ลด 20%"], ["2", "ใช่", "ใช่", "ไม่", "ลด 15%"], ["3", "ใช่", "ไม่", "ใช่", "ลด 10%"], ["4", "ไม่", "ใช่", "ใช่", "ลด 5%"], ["5", "ไม่", "ไม่", "ไม่", "ไม่ลด"]], 0.5, 1.25, [0.7, 1.9, 2.3, 1.7, 2.4], 0.42, { head: ["#", "เป็นสมาชิก", "ยอดซื้อ > 1000", "มีคูปอง", "ผลลัพธ์ที่คาดหวัง"], fs: 13 });
   box(s, pres, 0.5, 4.1, 4.4, 0.95, K.amberT); T(s, "แถวที่ไม่มีใครตอบได้ คือ requirement ที่หายไป ควรถามก่อนเขียน code", { x: 0.7, y: 4.1, w: 4.0, h: 0.95, fontSize: 12, bold: true, valign: "middle" });
   box(s, pres, 5.1, 4.1, 4.4, 0.95, K.tealT); T(s, "Pairwise: 5 ตัวเลือก ตัวละ 4 ค่า = 1,024 แบบ ให้ทุกคู่ของค่าปรากฏอย่างน้อย 1 ครั้ง จะเหลือไม่กี่สิบกรณี", { x: 5.3, y: 4.1, w: 4.0, h: 0.95, fontSize: 12, bold: true, valign: "middle" });
-  ref(s, "ISTQB — Certified Tester Foundation Level Syllabus"); }
+  ref(s, "ISTQB — Certified Tester Foundation Level Syllabus (CTFL v4.0 / v4.0.1)"); }
 
 // 13 State transition
 { const s = lightSlide(pres, S2, "State Transition: ทดสอบเส้นที่ต้องถูกปฏิเสธ", "state transition ใช้เมื่อลำดับมีความหมาย เช่นใบที่ผ่านสถานะ Draft Submitted Approved Cancelled test ที่ต้องมีไม่ใช่แค่เส้นทางปกติ แต่รวมถึงการเปลี่ยนสถานะที่ต้องถูกปฏิเสธ เช่นยกเลิกใบที่ยังเป็น Draft หรืออนุมัติใบที่ถูกยกเลิกไปแล้ว ช่องโหว่ business logic ส่วนใหญ่ซ่อนอยู่ตรงนี้");
@@ -107,7 +107,7 @@ const bullets = (a, sp = 6) => a.map((t, i) => ({ text: t, options: { bullet: tr
   T(s, "reject: กลับ Draft", { x: 1.6, y: 2.58, w: 2.0, h: 0.25, fontSize: 11, color: K.ink2, align: "center" });
   box(s, pres, 0.5, 3.1, 9, 0.95, K.redT); T(s, [{ text: "การเปลี่ยนสถานะที่ต้องถูกปฏิเสธ", options: { bold: true, fontSize: 13, color: K.red, breakLine: true } }, { text: "ยกเลิกใบที่ยังเป็น Draft · อนุมัติใบที่ถูกยกเลิกไปแล้ว", options: { fontSize: 14 } }], { x: 0.75, y: 3.1, w: 8.5, h: 0.95, valign: "middle" });
   box(s, pres, 0.5, 4.2, 9, 0.75, K.ink); T(s, "ช่องโหว่ด้าน business logic ส่วนใหญ่ซ่อนอยู่ตรงนี้", { x: 0.75, y: 4.2, w: 8.5, h: 0.75, fontSize: 16, bold: true, color: K.white, valign: "middle" });
-  ref(s, "ISTQB — Certified Tester Foundation Level Syllabus"); }
+  ref(s, "ISTQB — Certified Tester Foundation Level Syllabus (CTFL v4.0 / v4.0.1)"); }
 
 // 14 Coverage
 { const s = lightSlide(pres, S3, "Coverage: วัดว่ารัน ไม่ได้วัดว่าตรวจ", "ตัวอย่าง test_divide เรียก divide แต่ไม่มี assert เลย ได้ statement coverage 100% แต่จับอะไรไม่ได้ แม้เปลี่ยนเป็น a คูณ b ก็ยังเขียว coverage ใช้เป็นตัวชี้วัดเชิงลบได้ดี ส่วนที่เป็น 0% คือไม่มีอะไรตรวจแน่นอน แต่ 90% ไม่ได้แปลว่าปลอดภัย 90% และเมื่อกลายเป็น KPI ก็จะมีคนเล่นเกมกับมัน ซึ่งเป็น Goodhart's Law");
@@ -244,9 +244,10 @@ const bullets = (a, sp = 6) => a.map((t, i) => ({ text: t, options: { bullet: tr
   T(s, bullets(["ตัดสินว่าผลลัพธ์ถูกหรือผิด", "จัดลำดับตามความเสี่ยงทางธุรกิจ", "ตัดสิน severity / priority", "ปิดใบ bug", "ตัดสินว่า “ทดสอบพอแล้ว”"], 6), { x: 5.95, y: 2.45, w: 3.4, h: 2.5, fontSize: 13 }); }
 
 // 31 กับดัก
-{ const s = lightSlide(pres, S6, "กับดักเมื่อใช้ AI ช่วยทดสอบ", "ห้ากับดักที่ต้องระวัง ข้อแรกคืออันตรายที่สุด ให้ agent เขียนทั้ง code และ test ในรอบเดียวกัน ถ้าเข้าใจโจทย์ผิดจะผิดเหมือนกันทั้งสองไฟล์และทุกอย่างเขียวสวยงาม ข้อสองสั่งว่าทำให้ test ผ่านแล้ว agent แก้ test แทน code ให้ใส่ข้อห้ามใน prompt และ AGENTS.md แล้วตรวจด้วย git diff --stat ก่อน commit");
-  rowsTable(s, pres, [["ให้ agent เขียนทั้ง code และ test ในรอบเดียว", "เข้าใจโจทย์ผิดเหมือนกันทั้งสองไฟล์ เขียวสวยแต่ผิดหมด", "คนอนุมัติ AC และ assertion ก่อน หรือแยกรอบ/context"], ["สั่งว่า “ทำให้ test ผ่าน”", "agent แก้ test แทน code ตาข่ายนิรภัยหายเงียบ ๆ", "ห้ามแก้ไฟล์ test ใน prompt และ AGENTS.md ตรวจ git diff --stat"], ["รับ test ที่ generate มาโดยไม่อ่าน assertion", "coverage สูงแต่ mutation score ต่ำ", "อ่าน assertion ทุกบรรทัด ใช้ mutation testing ตรวจซ้ำ"], ["ให้ AI สรุปว่า “พร้อมปล่อยแล้ว”", "ไม่มีใครรับผิดชอบการตัดสินใจ", "go/no-go ต้องมีชื่อคนกำกับ ตาม RACI"], ["วางข้อมูลผู้ใช้จริงลง prompt", "ข้อมูลส่วนบุคคลรั่วออกนอกองค์กร", "ใช้ข้อมูลสังเคราะห์เท่านั้น ตรวจว่าไม่มี secret"]],
-    0.5, 1.25, [3.0, 3.0, 3.0], 0.62, { head: ["กับดัก", "ผลที่ตามมา", "มาตรการ"], fs: 11, fills: [K.redT, K.paper, K.paper, K.paper, K.paper] }); }
+{ const s = lightSlide(pres, S6, "กับดักเมื่อใช้ AI ช่วยทดสอบ", "ห้ากับดักที่ต้องระวัง ข้อแรกคืออันตรายที่สุด ให้ agent เขียนทั้ง code และ test ในรอบเดียวกัน ถ้าเข้าใจโจทย์ผิดจะผิดเหมือนกันทั้งสองไฟล์และทุกอย่างเขียวสวยงาม ข้อสองสั่งว่าทำให้ test ผ่านแล้ว agent แก้ test แทน code ให้ใส่ข้อห้ามใน prompt และ AGENTS.md ซึ่งเป็นรูปแบบไฟล์ที่ coding agent หลายตัวอ่านได้ แล้วตรวจด้วย git diff --stat ก่อน commit");
+  rowsTable(s, pres, [["ให้ agent เขียนทั้ง code และ test ในรอบเดียว", "เข้าใจโจทย์ผิดเหมือนกันทั้งสองไฟล์ เขียวสวยแต่ผิดหมด", "คนอนุมัติ AC และ assertion ก่อน หรือแยกรอบ/context"], ["สั่งว่า “ทำให้ test ผ่าน”", "agent แก้ test แทน code ตาข่ายนิรภัยหายเงียบ ๆ", "ห้ามแก้ไฟล์ test ใน prompt และ AGENTS.md (ไฟล์ที่ agent หลายตัวอ่านได้) ตรวจ git diff --stat"], ["รับ test ที่ generate มาโดยไม่อ่าน assertion", "coverage สูงแต่ mutation score ต่ำ", "อ่าน assertion ทุกบรรทัด ใช้ mutation testing ตรวจซ้ำ"], ["ให้ AI สรุปว่า “พร้อมปล่อยแล้ว”", "ไม่มีใครรับผิดชอบการตัดสินใจ", "go/no-go ต้องมีชื่อคนกำกับ ตาม RACI"], ["วางข้อมูลผู้ใช้จริงลง prompt", "ข้อมูลส่วนบุคคลรั่วออกนอกองค์กร", "ใช้ข้อมูลสังเคราะห์เท่านั้น ตรวจว่าไม่มี secret"]],
+    0.5, 1.25, [3.0, 3.0, 3.0], 0.62, { head: ["กับดัก", "ผลที่ตามมา", "มาตรการ"], fs: 11, fills: [K.redT, K.paper, K.paper, K.paper, K.paper] })
+  ref(s, "Linux Foundation — Formation of the Agentic AI Foundation (9 Dec 2025); ISTQB CT-GenAI"); }
 
 // 32 Checklist
 { const s = lightSlide(pres, S6, "Checklist ก่อนบอกว่า test พอแล้ว", "ใช้ checklist นี้ก่อนบอกว่า test พอแล้ว ข้อที่ 7 คือ mutation testing แบบทำมือ และเป็นข้อที่ให้ข้อมูลมากที่สุดในเวลาที่น้อยที่สุด");
@@ -267,7 +268,7 @@ const bullets = (a, sp = 6) => a.map((t, i) => ({ text: t, options: { bullet: tr
 // 35 Ref
 { const s = lightSlide(pres, S9, "Ref", "รายการแหล่งอ้างอิงทั้งหมดจากท้ายบทอ่าน ให้ตรวจแหล่งเหล่านี้ก่อนเชื่อเนื้อหา เพราะบทอ่านเขียนโดยมี AI ช่วยและอาจมีส่วนที่ผิดหรือเก่าไปแล้ว");
   const mk = (head, items) => [{ text: head, options: { bold: true, fontSize: 14, color: K.teal, breakLine: true, paraSpaceBefore: 8, paraSpaceAfter: 3 } }].concat(items.map(t => ({ text: t, options: { fontSize: 12, breakLine: true, paraSpaceAfter: 2 } })));
-  const left = [].concat(mk("มาตรฐานและหลักสูตร", ["ISTQB — Certified Tester Foundation Level Syllabus", "ISO/IEC/IEEE 29119 — Software Testing", "ISO/IEC 25010 — คุณลักษณะคุณภาพของซอฟต์แวร์", "IEEE 1044 — Standard Classification for Software Anomalies", "ISTQB Glossary"]), mk("หนังสือ", ["Gerard Meszaros — xUnit Test Patterns: Refactoring Test Code", "Kent Beck — Test-Driven Development: By Example", "Michael Feathers — Working Effectively with Legacy Code"]));
+  const left = [].concat(mk("มาตรฐานและหลักสูตร", ["ISTQB — Certified Tester Foundation Level Syllabus (v4.0 / v4.0.1)", "ISTQB — Certified Tester Testing with Generative AI (CT-GenAI): ต่อยอดจาก CTFL สำหรับใช้ generative AI ในงานทดสอบ", "ISO/IEC/IEEE 29119 — Software Testing", "ISO/IEC 25010 — คุณลักษณะคุณภาพของซอฟต์แวร์", "IEEE 1044 — Standard Classification for Software Anomalies", "ISTQB Glossary", "Linux Foundation — Formation of the Agentic AI Foundation (9 ธ.ค. 2025): ที่มาของมาตรฐาน AGENTS.md และ MCP"]), mk("หนังสือ", ["Gerard Meszaros — xUnit Test Patterns: Refactoring Test Code", "Kent Beck — Test-Driven Development: By Example", "Michael Feathers — Working Effectively with Legacy Code"]));
   const right = [].concat(mk("บทความอ้างอิงหลัก", ["Martin Fowler — Test Pyramid", "Martin Fowler — Test Double", "Martin Fowler — Mocks Aren't Stubs", "Martin Fowler — Eradicating Non-Determinism in Tests", "Kent C. Dodds — The Testing Trophy and Testing Classifications", "Google Testing Blog — Test Sizes"]), mk("เครื่องมือ", ["pytest · Vitest · Jest · Playwright", "Stryker Mutator · mutmut · axe-core · k6"]));
   T(s, left, { x: 0.5, y: 1.2, w: 4.4, h: 3.8, fontSize: 11 }); T(s, right, { x: 5.1, y: 1.2, w: 4.4, h: 3.8, fontSize: 11 }); }
 

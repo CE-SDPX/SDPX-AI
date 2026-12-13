@@ -313,6 +313,10 @@ PMBOK Guide ฉบับที่ 7 ของ PMI เปลี่ยนแนว
 มาเป็น 12 หลักการและ 8 performance domains โดยยอมรับชัดเจนว่า
 วิธีบริหารต้องเลือกให้เหมาะกับบริบทของงาน ไม่มีสูตรเดียวที่ใช้ได้ทุกที่
 
+ฉบับที่ 8 ออกเมื่อปลายปี 2025 (พฤศจิกายน 2025 ตามที่สื่อรายงาน) และต่อยอดจากฉบับที่ 7
+โดยปรับหลักการและ performance domains ให้กระชับขึ้น จำนวนที่แน่นอนและชื่อของแต่ละ domain
+ให้ตรวจที่ PMI โดยตรง เพราะหน้าเว็บของ PMI เปิดตรวจไม่ได้ตอนปรับเอกสารนี้
+
 หลักการเลือกที่ใช้ได้จริง
 
 ```mermaid
@@ -703,6 +707,10 @@ flowchart TB
 ทีมที่ปล่อยของบ่อยกว่า มักพังน้อยกว่าและฟื้นเร็วกว่า
 เพราะการปล่อยของทีละน้อยทำให้หาสาเหตุง่ายและย้อนกลับง่าย ซึ่งก็คือ loop ที่มี latency ต่ำนั่นเอง
 
+รายงาน DORA ปี 2025 ซึ่งสำรวจผู้ทำงานเกือบ 5,000 คน พบว่าการใช้ AI ตอนนี้สัมพันธ์กับ throughput ที่สูงขึ้น
+กลับทิศจากปีก่อน แต่ยังเหลือโจทย์เรื่องการทำให้แน่ใจว่าซอฟต์แวร์ทำงานถูกต้องก่อนถึงผู้ใช้
+DORA สรุปว่า AI เป็นตัวขยาย คือขยายทั้งจุดแข็งและจุดอ่อนที่องค์กรมีอยู่เดิม
+
 ---
 
 ## 9. Checklist สำหรับโครงการของกลุ่ม
@@ -731,7 +739,7 @@ flowchart TB
 
 **กรอบและมาตรฐาน**
 - PMI. *A Guide to the Project Management Body of Knowledge (PMBOK Guide)*, 7th Edition
-  (https://www.pmi.org/standards/pmbok)
+  และฉบับที่ 8 ที่ออกปลายปี 2025 (https://www.pmi.org/standards/pmbok)
 - PMI. Project Management Principles ภาพรวมฉบับเปิด (https://www.pmi.org/learning/library)
 - Princeton University. **PATCO: Project and Technology Consulting Office**
   (https://patco.princeton.edu/) ดูหัวข้อ *Templates by Project Phase* และ *Complex Project Templates*
@@ -752,7 +760,8 @@ flowchart TB
   (https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/delivering-large-scale-it-projects-on-time-on-budget-and-on-value)
 - Bent Flyvbjerg และ Dan Gardner. *How Big Things Get Done* (2023) แหล่งของแนวคิด
   reference class forecasting และ fat-tailed risk
-- DORA. *Accelerate State of DevOps Report* (https://dora.dev/)
+- DORA. *Accelerate State of DevOps Report* (https://dora.dev/) รวมรายงานปี 2025
+  (https://dora.dev/dora-report-2025/)
 
 **การประมาณงาน**
 - Steve McConnell. *Software Estimation: Demystifying the Black Art* ที่มาของ Cone of Uncertainty
